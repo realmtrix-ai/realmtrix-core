@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "realmtrix"
+version = "0.1.0"
+description = "Universal tool registry for AI agents — register MCP servers, browse capabilities, generate typed agent code."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Duncan Krebs" },
+]
+keywords = ["mcp", "ai", "agents", "tools", "llm", "capabilities", "registry"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "mcp>=1.0",
+    "httpx>=0.25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1",
+]
+codegen = [
+    "anthropic>=0.30",
+    "openai>=1.0",
+]
+spring = [
+    "httpx>=0.25",
+]
+
+[project.scripts]
+realmtrix = "realmtrix.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/realmtrix/realmtrix"
+Documentation = "https://github.com/realmtrix/realmtrix#readme"
+Repository = "https://github.com/realmtrix/realmtrix"
+Issues = "https://github.com/realmtrix/realmtrix/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/realmtrix"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
